@@ -5,9 +5,9 @@ const port = 8080;
 app.use(express.json());
 
 let daftarMahasiswa = [
-    { nim: "2410114002", nama: "Farhan Baskoro", jurusan: "Informatika" },
-    { nim: "2410114004", nama: "Laras Widyaningrum", jurusan: "Sistem Informasi" },
-    { nim: "2410114006", nama: "Rian Herdian", jurusan: "Teknologi Informasi" }
+    { nim: "2410114002", nama: "Farhan Baskoro", umur: 21, jurusan: "Informatika" },
+    { nim: "2410114004", nama: "Laras Widyaningrum", umur: 21, jurusan: "Sistem Informasi" },
+    { nim: "2410114006", nama: "Rian Herdian", umur: 21, jurusan: "Teknologi Informasi" }
 ];
 
 app.get('/mahasiswa', (req, res) => {
@@ -29,10 +29,10 @@ app.post('/mahasiswa', (req, res) => {
     const { nim, nama, jurusan } = req.body;
     
     if (!nim || !nama || !jurusan) {
-        return res.status(400).json({ pesan: "NIM, Nama, dan Jurusan harus diisi!" });
+        return res.status(400).json({ pesan: "NIM, Nama, Umur, dan Jurusan harus diisi!" });
     }
 
-    const mahasiswaBaru = { nim, nama, jurusan };
+    const mahasiswaBaru = { nim, nama, umur, jurusan };
     daftarMahasiswa.push(mahasiswaBaru);
 
     res.json({
